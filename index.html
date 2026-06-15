@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>México Evalúa | Evidencia que transforma políticas públicas</title>
+    <meta
+      name="description"
+      content="Think tank apartidista que evalúa políticas públicas en México con evidencia: justicia, seguridad, gasto público y transparencia. Datos e indicadores por entidad."
+    />
+
+    <!-- Preload de la imagen LCP del hero (descubrimiento temprano) -->
+    <link rel="preload" as="image" href="/img/proy-violencia.webp" fetchpriority="high" />
+
+    <!-- ===== SEO / Social ===== -->
+    <!-- NOTA: reemplazar la URL por el dominio real tras desplegar en Vercel -->
+    <link rel="canonical" href="https://mexico-evalua-prototipo.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0B2A4A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="México Evalúa" />
+    <meta property="og:title" content="México Evalúa | Evidencia que transforma políticas públicas" />
+    <meta property="og:description" content="Centro de pensamiento apartidista que evalúa las políticas públicas en México con evidencia: justicia, seguridad, gasto público y transparencia." />
+    <meta property="og:url" content="https://mexico-evalua-prototipo.vercel.app/" />
+    <meta property="og:image" content="https://mexico-evalua-prototipo.vercel.app/img/og-mexico-evalua.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="México Evalúa — Evidencia que transforma políticas públicas" />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="México Evalúa | Evidencia que transforma políticas públicas" />
+    <meta name="twitter:description" content="Evaluación de políticas públicas en México con evidencia: justicia, seguridad, gasto público y transparencia." />
+    <meta name="twitter:image" content="https://mexico-evalua-prototipo.vercel.app/img/og-mexico-evalua.png" />
+    <meta name="twitter:image:alt" content="México Evalúa — Evidencia que transforma políticas públicas" />
+
+    <!-- ===== Fuentes ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- display=block para íconos: evita el "flash" del texto de la ligadura y el CLS asociado -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+      rel="stylesheet"
+    />
+
+    <!-- ===== Datos estructurados (JSON-LD) ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://mexico-evalua-prototipo.vercel.app/#organization",
+            "name": "México Evalúa",
+            "alternateName": "México Evalúa, Centro de Análisis de Políticas Públicas A.C.",
+            "url": "https://mexico-evalua-prototipo.vercel.app/",
+            "logo": "https://mexico-evalua-prototipo.vercel.app/img/logo-mxe.webp",
+            "description": "Centro de pensamiento apartidista dedicado al monitoreo y la evaluación de las políticas públicas en México con base en evidencia.",
+            "email": "info@mexicoevalua.org",
+            "telephone": "+52-55-5985-0252",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Jaime Balmes 11, Los Morales Polanco",
+              "addressLocality": "Ciudad de México",
+              "addressCountry": "MX"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://mexico-evalua-prototipo.vercel.app/#website",
+            "url": "https://mexico-evalua-prototipo.vercel.app/",
+            "name": "México Evalúa",
+            "inLanguage": "es-MX",
+            "publisher": { "@id": "https://mexico-evalua-prototipo.vercel.app/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+      >Saltar al contenido principal</a
+    >
+
+    <!-- ============================== NAV ============================== -->
+    <header>
+      <nav
+        id="main-nav"
+        aria-label="Navegación principal"
+        class="fixed left-0 top-0 z-50 flex h-20 w-full items-center justify-between border-b border-outline-variant bg-surface px-4 shadow-sm transition-all duration-300 sm:px-margin-mobile lg:px-margin-desktop"
+      >
+        <a href="#contenido" class="flex items-center transition-opacity hover:opacity-80" aria-label="México Evalúa, inicio">
+          <img src="/img/logo-mxe.webp" alt="México Evalúa" width="344" height="219" class="h-12 w-auto" />
+        </a>
+
+        <ul class="hidden items-center gap-8 lg:flex">
+          <li><a href="#programas" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Programas</a></li>
+          <li><a href="#investigaciones" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Investigaciones</a></li>
+          <li><a href="#micrositios" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Nuestros sitios</a></li>
+          <li><a href="#proyectos" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Proyectos</a></li>
+          <li><a href="#datos" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Indicadores</a></li>
+          <li><a href="#newsletter" class="nav-underline font-body-md text-body-md text-on-surface-variant transition-colors hover:text-secondary-strong">Newsletter</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3 sm:gap-5">
+          <button type="button" class="rounded-full p-1 text-on-surface-variant transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary" aria-label="Buscar en el sitio">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+          <button type="button" class="coral-btn hidden rounded-xl px-6 py-2 font-label-md text-label-md uppercase tracking-wider sm:inline-block">Donar</button>
+          <button id="menu-toggle" type="button" class="rounded-md p-1 text-primary lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="menu-movil" class="fixed left-0 top-20 z-40 hidden w-full border-b border-outline-variant bg-surface px-4 py-3 shadow-lg lg:hidden">
+        <ul class="flex flex-col gap-1 font-body-md font-semibold text-on-surface-variant">
+          <li><a href="#programas" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Programas</a></li>
+          <li><a href="#investigaciones" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Investigaciones</a></li>
+          <li><a href="#micrositios" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Nuestros sitios</a></li>
+          <li><a href="#proyectos" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Proyectos</a></li>
+          <li><a href="#datos" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Indicadores</a></li>
+          <li><a href="#newsletter" class="block rounded-lg px-3 py-2 hover:bg-surface-container">Newsletter</a></li>
+          <li class="mt-2"><button type="button" class="coral-btn w-full rounded-xl px-6 py-2.5 font-label-md uppercase tracking-wider">Donar</button></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="contenido" class="mt-20">
+      <!-- ============================== HERO CARRUSEL ============================== -->
+      <section aria-label="Investigaciones destacadas">
+        <div
+          id="hero-carrusel"
+          tabindex="0"
+          aria-roledescription="carrusel"
+          aria-label="Investigaciones destacadas"
+          class="relative h-[78vh] min-h-[560px] max-h-[820px] overflow-hidden bg-primary"
+        >
+          <div data-hero-track class="absolute inset-0">
+            <!-- Primer slide estático (LCP no depende de JS). El resto los añade main.js -->
+            <article class="hero-slide activa" aria-roledescription="diapositiva" aria-label="Seguridad ciudadana" aria-hidden="false">
+              <div class="absolute inset-0 overflow-hidden">
+                <img src="/img/proy-violencia.webp" alt="" aria-hidden="true" fetchpriority="high" width="900" height="399" class="hero-img h-full w-full object-cover object-[78%_50%]" />
+                <div class="hero-scrim absolute inset-0"></div>
+              </div>
+              <div class="relative flex h-full items-center px-4 sm:px-margin-mobile lg:px-margin-desktop">
+                <div class="contenedor">
+                  <div class="hero-content max-w-2xl text-white">
+                    <span class="inline-block rounded-full bg-emerald-700 px-4 py-1.5 font-label-md text-caption uppercase tracking-widest text-white">Seguridad ciudadana</span>
+                    <h1 class="mt-6 font-display-lg text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">De la <span class="text-secondary">Violencia</span> a la Pacificación.</h1>
+                    <p class="mt-5 max-w-xl font-body-lg text-white/85">Monitoreamos mensualmente la tasa de homicidios dolosos y otros indicadores de violencia letal para identificar focos de atención prioritaria.</p>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                      <a href="https://mexicoevalua.org/violencia-y-pacificacion/" target="_blank" rel="noopener noreferrer" class="coral-btn flex items-center gap-2 rounded-xl px-8 py-4 font-label-md text-label-md">
+                        Ver reporte <span class="material-symbols-outlined" aria-hidden="true">trending_flat</span><span class="sr-only">(abre en nueva pestaña)</span>
+                      </a>
+                      <a href="#datos" class="flex items-center gap-2 rounded-xl px-6 py-4 font-label-md text-label-md text-white/90 transition hover:text-white focus-visible:ring-2 focus-visible:ring-white">Metodología</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Controles -->
+          <button data-hero-prev type="button" aria-label="Destacado anterior"
+            class="absolute left-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white backdrop-blur-sm transition hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white sm:block">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <button data-hero-next type="button" aria-label="Destacado siguiente"
+            class="absolute right-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white backdrop-blur-sm transition hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white sm:block">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Dots -->
+          <div class="absolute bottom-6 left-0 right-0 z-20 px-4 sm:px-margin-mobile lg:px-margin-desktop">
+            <div class="contenedor flex">
+              <div data-hero-dots role="tablist" aria-label="Seleccionar destacado" class="flex items-center gap-2"></div>
+            </div>
+          </div>
+          <p data-hero-status role="status" aria-live="polite" class="sr-only"></p>
+        </div>
+      </section>
+
+      <!-- ============================== FRANJA DE IMPACTO (contadores) ============================== -->
+      <section class="bg-primary px-4 py-10 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop" aria-label="Cifras de impacto">
+        <div id="contadores" class="contenedor grid min-h-[168px] grid-cols-2 gap-x-4 gap-y-8 sm:min-h-[112px] sm:grid-cols-4"></div>
+      </section>
+
+      <!-- ============================== PROGRAMAS (filtro) ============================== -->
+      <section id="programas" class="scroll-mt-24 bg-surface px-4 py-16 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="contenedor">
+          <h2 class="mb-2 font-headline-md text-headline-md text-primary">Explora por programa</h2>
+          <p class="mb-8 font-body-md text-on-surface-variant">Selecciona un eje temático para resaltar las investigaciones y micrositios relacionados.</p>
+          <div id="programas-track" class="flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-6 lg:flex-nowrap lg:justify-between lg:gap-4" role="group" aria-label="Filtrar contenido por programa"></div>
+          <p id="filtro-aviso" role="status" aria-live="polite" class="sr-only"></p>
+        </div>
+      </section>
+
+      <!-- ============================== INVESTIGACIONES ============================== -->
+      <section id="investigaciones" class="scroll-mt-24 bg-surface-container-lowest px-4 py-16 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="contenedor">
+          <div class="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 class="mb-2 font-headline-md text-headline-md text-primary">Investigaciones con impacto social</h2>
+              <p class="font-body-md text-on-surface-variant">Datos rigurosos para entender la realidad mexicana. Lo más reciente, primero.</p>
+            </div>
+            <a href="https://mexicoevalua.org/investigaciones/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2 font-label-md text-secondary-strong transition-transform hover:translate-x-1">
+              Ver todo el repositorio <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+            <div id="investig-featured" class="lg:col-span-7"></div>
+            <div id="investig-side" class="flex flex-col gap-8 lg:col-span-5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== MICROSITIOS ============================== -->
+      <section id="micrositios" class="scroll-mt-24 bg-surface px-4 py-16 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="contenedor">
+          <h2 class="mb-8 font-headline-md text-headline-md text-primary">Nuestros micrositios de datos</h2>
+          <div data-carrusel data-items-lg="4" tabindex="0" aria-roledescription="carrusel" aria-label="Micrositios de datos" class="relative">
+            <div class="overflow-hidden">
+              <div id="micrositios-track" data-track class="-mx-3 flex"></div>
+            </div>
+            <div class="mt-8 flex items-center justify-center gap-4">
+              <button data-prev type="button" aria-label="Micrositios anteriores" class="rounded-full border border-outline-variant bg-white p-2 text-primary shadow-sm transition hover:bg-surface-container disabled:opacity-40">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+              </button>
+              <div data-dots role="tablist" aria-label="Grupos de micrositios" class="flex items-center gap-2"></div>
+              <button data-next type="button" aria-label="Micrositios siguientes" class="rounded-full border border-outline-variant bg-white p-2 text-primary shadow-sm transition hover:bg-surface-container disabled:opacity-40">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PROYECTOS DESTACADOS ============================== -->
+      <section id="proyectos" class="scroll-mt-24 bg-surface-container-lowest px-4 py-16 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="contenedor">
+          <h2 class="mb-8 font-headline-md text-headline-md text-primary">Proyectos destacados</h2>
+          <div id="proyectos-grid" class="grid grid-cols-1 gap-gutter lg:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- ============================== VISUALIZADOR (mapa d3) ============================== -->
+      <section id="datos" class="relative scroll-mt-24 overflow-hidden bg-primary px-4 py-16 text-white reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="contenedor">
+          <div class="grid grid-cols-1 items-center gap-gutter lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <h2 class="mb-6 font-headline-md text-headline-md text-white">Visualizador de indicadores</h2>
+              <p class="mb-8 font-body-lg text-surface-variant">Selecciona un indicador y explora el desempeño por entidad. Pasa el cursor o navega con el tabulador sobre cada estado.</p>
+              <div role="radiogroup" aria-label="Seleccionar indicador" class="space-y-4">
+                <button type="button" data-indicador="derecho" role="radio" aria-checked="true" class="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/20 p-4 text-left ring-2 ring-secondary transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
+                  <span class="font-label-md">Índice de Estado de Derecho</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" data-indicador="fiscalias" role="radio" aria-checked="false" class="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/10 p-4 text-left transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
+                  <span class="font-label-md">Eficiencia de Fiscalías</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">radio_button_unchecked</span>
+                </button>
+              </div>
+              <p class="mt-6 inline-block rounded-lg bg-white/10 px-3 py-1.5 text-caption text-white/90">⚠ Datos ilustrativos (ficticios) — no son cifras oficiales.</p>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="min-h-[480px] rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                  <h3 id="mapa-titulo" class="font-headline-sm text-white">Índice de Estado de Derecho</h3>
+                  <span class="text-2xl font-bold tracking-tight text-white/90">MÉXICO</span>
+                </div>
+                <div class="grid gap-6 md:grid-cols-[1fr,150px] md:items-center">
+                  <figure class="relative m-0">
+                    <figcaption class="sr-only">Mapa coroplético de México por entidad federativa</figcaption>
+                    <div id="mapa-mexico" class="relative"></div>
+                  </figure>
+                  <div>
+                    <h4 class="mb-2 font-label-md text-caption uppercase tracking-wide text-white/70">Leyenda</h4>
+                    <ul id="mapa-leyenda" class="space-y-2"></ul>
+                    <p class="mt-4 text-caption text-white/50">Escala 0–100 puntos.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== NEWSLETTER ============================== -->
+      <section id="newsletter" class="scroll-mt-24 bg-surface-container-low px-4 py-16 reveal reveal-up sm:px-margin-mobile lg:px-margin-desktop">
+        <div class="mx-auto max-w-[800px] text-center">
+          <span class="mb-6 inline-grid h-14 w-14 place-items-center rounded-2xl bg-surface-container text-secondary-strong" aria-hidden="true"><span class="material-symbols-outlined text-3xl">mail</span></span>
+          <h2 class="mb-4 font-headline-md text-headline-md text-primary">Nuestras ideas</h2>
+          <p class="mb-10 font-body-lg text-on-surface-variant">Análisis semanal directo a tu bandeja de entrada sobre los temas que definen la agenda pública.</p>
+          <form id="form-newsletter" class="flex flex-col gap-6 md:flex-row" novalidate>
+            <div class="form-input-container flex-1 text-left">
+              <input id="nl-nombre" name="nombre" type="text" required autocomplete="name" placeholder=" " class="w-full rounded-xl border border-outline-variant bg-white px-6 py-4 pt-6 outline-none transition-all focus:border-secondary focus:ring-1 focus:ring-secondary" />
+              <label for="nl-nombre" class="font-label-md">Nombre</label>
+            </div>
+            <div class="form-input-container flex-1 text-left">
+              <input id="nl-correo" name="correo" type="email" required autocomplete="email" placeholder=" " class="w-full rounded-xl border border-outline-variant bg-white px-6 py-4 pt-6 outline-none transition-all focus:border-secondary focus:ring-1 focus:ring-secondary" />
+              <label for="nl-correo" class="font-label-md">Correo electrónico</label>
+            </div>
+            <button type="submit" class="coral-btn rounded-xl px-8 py-4 font-label-md text-label-md shadow-lg">Suscribirme</button>
+          </form>
+          <p id="newsletter-aviso" role="status" aria-live="polite" class="mt-6 text-caption text-on-surface-variant"></p>
+          <p class="mt-2 text-caption text-outline">Al suscribirte aceptas nuestro aviso de privacidad.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================== FOOTER ============================== -->
+    <footer class="grid w-full grid-cols-1 gap-gutter bg-primary px-4 py-16 text-on-primary sm:px-margin-mobile md:grid-cols-12 lg:px-margin-desktop">
+      <div class="md:col-span-4">
+        <div class="mb-6">
+          <img src="/img/logo-mxe-blanco.webp" alt="México Evalúa" width="245" height="154" class="h-16 w-auto" />
+        </div>
+        <p class="mb-6 max-w-xs font-caption leading-relaxed text-on-primary-container">
+          Centro de pensamiento apartidista dedicado al monitoreo y la evaluación de la gestión gubernamental en México. Transformamos datos en evidencia.
+        </p>
+        <address class="space-y-1 font-caption not-italic text-on-primary-container">
+          <p>Jaime Balmes 11, Los Morales Polanco, CDMX.</p>
+          <p>Tel. <a class="underline hover:text-white" href="tel:+525559850252">(55) 5985 0252</a> · <a class="underline hover:text-white" href="mailto:info@mexicoevalua.org">info@mexicoevalua.org</a></p>
+        </address>
+      </div>
+      <nav class="md:col-span-2" aria-label="Institucional">
+        <h2 class="mb-6 font-label-md uppercase tracking-wider text-on-primary">Institucional</h2>
+        <ul class="space-y-4 font-caption text-on-primary-container">
+          <li><a href="https://mexicoevalua.org/quienes-somos/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Misión</a></li>
+          <li><a href="https://mexicoevalua.org/contacto/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Contacto</a></li>
+          <li><a href="https://mexicoevalua.org/aviso-de-privacidad/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Aviso de privacidad</a></li>
+          <li><a href="https://mexicoevalua.org/transparencia/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Transparencia</a></li>
+        </ul>
+      </nav>
+      <nav class="md:col-span-2" aria-label="Programas">
+        <h2 class="mb-6 font-label-md uppercase tracking-wider text-on-primary">Programas</h2>
+        <ul class="space-y-4 font-caption text-on-primary-container">
+          <li><a href="https://mexicoevalua.org/programas/seguridad/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Seguridad</a></li>
+          <li><a href="https://mexicoevalua.org/programas/justicia/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Justicia</a></li>
+          <li><a href="https://mexicoevalua.org/programas/gasto-publico/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Gasto público</a></li>
+          <li><a href="https://mexicoevalua.org/programas/anticorrupcion/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-white">Anticorrupción</a></li>
+        </ul>
+      </nav>
+      <div class="md:col-span-4">
+        <h2 class="mb-6 font-label-md uppercase tracking-wider text-on-primary">Impacto social</h2>
+        <p class="mb-6 font-caption italic text-on-primary-container">"Sin datos no hay democracia; sin evaluación no hay futuro."</p>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-6 transition-colors hover:bg-white/10">
+          <p class="mb-2 font-label-md text-on-primary">Apoya nuestra labor</p>
+          <p class="mb-4 font-caption text-on-primary-container">Ayúdanos a seguir generando evidencia independiente.</p>
+          <button type="button" class="coral-btn w-full rounded-lg py-3 font-bold text-caption tracking-widest uppercase">Donar ahora</button>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 text-center font-caption text-on-primary-container md:col-span-12">
+        © <span id="anio">2026</span> México Evalúa. Centro de Análisis de Políticas Públicas A.C. · Demo de propuesta de rediseño (no es el sitio oficial; los datos del mapa son ilustrativos).
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

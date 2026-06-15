@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html class="light scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>México Evalúa | Evidencia que transforma políticas públicas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#b8865a",
+                    "outline": "#74777f",
+                    "surface-dim": "#d1dbec",
+                    "on-secondary-fixed-variant": "#92040a",
+                    "error": "#ba1a1a",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#600003",
+                    "error-container": "#ffdad6",
+                    "on-background": "#121c28",
+                    "on-surface-variant": "#43474e",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#643e18",
+                    "on-primary-fixed-variant": "#2d486a",
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f4bb8b",
+                    "primary-container": "#0b2a4a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#241000",
+                    "secondary-container": "#ff5b4e",
+                    "inverse-surface": "#27313e",
+                    "surface-tint": "#466083",
+                    "on-primary-container": "#7892b7",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-fixed": "#2e1500",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#d9e3f4",
+                    "tertiary-container": "#412100",
+                    "surface-container-low": "#eef4ff",
+                    "inverse-primary": "#aec8f0",
+                    "surface-container": "#e5eeff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#d3e4ff",
+                    "tertiary-fixed": "#ffdcc1",
+                    "primary": "#0B2A4A",
+                    "on-surface": "#121c28",
+                    "secondary-fixed": "#ffdad5",
+                    "background": "#f8f9ff",
+                    "secondary": "#E84A3F",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#dfe9fa",
+                    "primary-fixed-dim": "#aec8f0",
+                    "secondary-fixed-dim": "#ffb4aa",
+                    "outline-variant": "#c4c6cf",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed": "#410002",
+                    "surface-container-highest": "#d9e3f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "max-width": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-up { transform: translateY(40px); }
+
+        .floating-card {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #f8f9ff;
+            color: #121c28;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .editorial-shadow {
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .editorial-shadow:hover {
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.12);
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(11, 42, 74, 0.1);
+        }
+
+        .coral-btn {
+            background-color: #E84A3F;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .coral-btn:hover {
+            opacity: 0.95;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(232, 74, 63, 0.3);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #d9e3f4;
+            border-radius: 10px;
+        }
+
+        .nav-scrolled {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 255, 0.85);
+            height: 4rem !important;
+        }
+
+        .form-input-container {
+            position: relative;
+        }
+
+        .form-input-container input:focus + label,
+        .form-input-container input:not(:placeholder-shown) + label {
+            transform: translateY(-1.5rem) scale(0.85);
+            color: #E84A3F;
+        }
+
+        .form-input-container label {
+            position: absolute;
+            left: 1.5rem;
+            top: 1rem;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            color: #74777f;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-surface border-b border-outline-variant shadow-sm transition-all duration-300" id="main-nav">
+<div class="cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="México Evalúa" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLsBZ1P3z6cqV2_nk_2y6XYN6HmRnFhVpUrevNY6cJxw77g1kfUN36Z6L0kB6irEna8_yDhnKK3QLj_hkVFSWEDijxxmn2gTOWLSVOtfHEHeyRvSgYBAzDh2JJyN54P3h7c54aA6OZM1XzXM47qyt8nccZ7Hk74xikKRAsfS2P2r__O8Dd88pafZN82UU8PqYFUEIkDlW_kPy8HZXuBdyd8NsXrertwGLV3Be87fJldbRH3OST3H2l-mg-Q"/>
+</div>
+<div class="hidden lg:flex items-center gap-8">
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary transition-all duration-200" href="#">Programas</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 relative group" href="#">
+            Nosotros
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 relative group" href="#">
+            Investigaciones
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 relative group" href="#">
+            Sala de Prensa
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 relative group" href="#">
+            Newsletter
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1" tabindex="0">search</span>
+<button class="coral-btn px-6 py-2 rounded-xl font-label-md text-label-md uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-secondary ring-offset-2">Donar</button>
+</div>
+</nav>
+<main class="mt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[700px] flex items-center px-margin-desktop py-20 overflow-hidden bg-surface-container-low">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center w-full max-w-[1280px] mx-auto">
+<div class="lg:col-span-6 z-10 reveal reveal-up active">
+<span class="inline-block px-3 py-1 mb-6 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-caption uppercase tracking-widest">Centro de Pensamiento</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8 leading-tight">
+                    Evidencia que transforma <br/><span class="text-secondary">políticas públicas.</span>
+</h1>
+<div class="flex items-baseline gap-4 mb-10">
+<span class="font-display-lg text-primary text-6xl lg:text-7xl tabular-nums" id="counter">0</span>
+<span class="font-headline-sm text-on-surface-variant">años incidiendo en la agenda nacional</span>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="coral-btn px-8 py-4 rounded-xl font-label-md text-label-md flex items-center gap-2">
+                        VER REPORTES <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">trending_flat</span>
+</button>
+<button class="border border-outline px-8 py-4 rounded-xl font-label-md text-label-md text-primary hover:bg-white transition-all focus:ring-2 focus:ring-primary">
+                        NUESTRA METODOLOGÍA
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-6 relative reveal reveal-up active delay-300">
+<div class="w-full aspect-[4/3] rounded-3xl bg-white editorial-shadow p-6 flex flex-col justify-between relative overflow-hidden floating-card">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20"></div>
+<div class="z-10">
+<p class="font-label-md text-on-surface-variant mb-2">Monitor de Gasto Público 2024</p>
+<h3 class="font-headline-sm text-primary mb-6">Variación del presupuesto en salud</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-bold uppercase tracking-tighter"><span>Salud</span> <span>72%</span></div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full transition-all duration-1000 ease-out" id="bar-1" style="width: 0%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-bold uppercase tracking-tighter"><span>Infraestructura</span> <span>45%</span></div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-1000 ease-out" id="bar-2" style="width: 0%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-bold uppercase tracking-tighter"><span>Educación</span> <span>30%</span></div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-outline-variant h-full transition-all duration-1000 ease-out" id="bar-3" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-between items-end">
+<div class="text-secondary font-display-lg text-4xl font-bold">+12.4%</div>
+<span class="material-symbols-outlined text-outline text-4xl">analytics</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Programas Icons -->
+<section class="py-16 px-margin-desktop bg-surface reveal reveal-up">
+<div class="max-w-[1280px] mx-auto overflow-x-auto pb-6 custom-scroll snap-x">
+<div class="flex gap-8 min-w-max justify-between items-center px-4">
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">gavel</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Justicia</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center text-red-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">shield</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Seguridad</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center text-orange-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">corporate_fare</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Anticorrupción</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">payments</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Gasto público</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">balance</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Transparencia</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Competencia</span>
+</div>
+<div class="flex flex-col items-center gap-3 cursor-pointer group snap-center">
+<div class="w-20 h-20 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-900 group-hover:scale-110 group-hover:rotate-6 transition-all shadow-sm">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<span class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">Educación</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Investigaciones Section -->
+<section class="py-24 px-margin-desktop bg-surface-container-lowest reveal reveal-up">
+<div class="max-w-[1280px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Investigaciones con impacto social</h2>
+<p class="text-on-surface-variant font-body-md">Datos rigurosos para entender la realidad mexicana.</p>
+</div>
+<a class="text-secondary font-label-md flex items-center gap-2 group hover:translate-x-1 transition-transform" href="#">
+                    Ver todo el repositorio <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Featured Card -->
+<div class="lg:col-span-7 group cursor-pointer">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden editorial-shadow mb-6">
+<img alt="Radiografía de las fiscalías" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLs5dMXR5G3P2dx6vQl3dEc0W7mbgIz1sw-BVfl0rEWyfm4kbY2RsKRG8zcwcvoYT3DcRuvc8GaDC1Dk0g--I6jqYqosIclM731DpRFFFSq9qyJ46bLEREphQFjHYYKqFGYoQOPaMvFVx9jgrg356s1UbGg2ZuMj8qJpIWOERrZibWx1oi65xObcICstzepRonCGF07zZTmSch_6ZOvQIl546eY0N93-vfP1Ov1yEgkadlUWXoc1ORSnsw"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-white px-4 py-1.5 rounded-full font-label-md text-caption uppercase tracking-wide">JUSTICIA</span>
+</div>
+</div>
+<p class="text-outline font-label-md mb-2 uppercase">10 de junio de 2026</p>
+<h3 class="font-display-lg text-3xl text-primary leading-tight group-hover:text-secondary transition-colors">Radiografía de las fiscalías en México: evaluar para fortalecer la procuración de justicia</h3>
+</div>
+<!-- Side Cards -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-40 h-28 flex-shrink-0 rounded-xl overflow-hidden editorial-shadow bg-surface-container">
+<img alt="Aprender Parejo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLt6GYavhfGIFAgLDc3Ars9DtBr0LKzobI_9GIMTJYPosSqoUsyfdhTQ_C7M8n9P2mDyH1LhfbloZLglYFkIer0g6buOu3Qll-8bHeIIg9HR3eia-of0Yb0GUvIlAwzBv3Vn5Bq6zx-vKG6VLXQbxc_4_RRTZ6uFPqRe-lKcWwxerPazH7CnKW8AEuELsxXSCGPxgFAYmI2k6tPXSh8oD2l78Hg-vqknck6rqt-O04QmuKDPqr0IZnC2fp8"/>
+</div>
+<div>
+<span class="text-indigo-600 font-label-md text-caption uppercase mb-1 block">EDUCACIÓN</span>
+<h4 class="font-headline-sm text-body-lg text-primary mb-1 group-hover:text-secondary transition-colors font-semibold">Más allá del Mundial: Alternativas contra las violencias</h4>
+<p class="text-outline font-caption">12 Octubre, 2023</p>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-40 h-28 flex-shrink-0 rounded-xl overflow-hidden editorial-shadow bg-surface-container">
+<img alt="Justicia Digital" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvC6qmZeV5zr-Vd7XWDUNObmhTXx5XNSDZb45POC--7hc_7JA1jHPLQkjBkt6v2HTSoSACXUmoy_mj7P40bbR6SVwebopXPI9cJnG-uU4N1Cttf4s6NxtAdOFD-IEhyS_6RXDE18KylKVdz79hTFsejEvG5T3SnpEvxQmNUpe-9tX7OFmxc8oG7SFjF-2JmL4ng_xiCfguvxHABjS-AdUd7-MPPlumdGYZcvTwelZvgYRea75xmFKdGkQ"/>
+</div>
+<div>
+<span class="text-emerald-700 font-label-md text-caption uppercase mb-1 block">JUSTICIA DIGITAL</span>
+<h4 class="font-headline-sm text-body-lg text-primary mb-1 group-hover:text-secondary transition-colors font-semibold">Breve auditoría al nuevo modelo de fiscalización</h4>
+<p class="text-outline font-caption">08 Octubre, 2023</p>
+</div>
+</div>
+<div class="flex gap-6 group cursor-pointer">
+<div class="w-40 h-28 flex-shrink-0 rounded-xl overflow-hidden editorial-shadow bg-surface-container">
+<div class="w-full h-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">feed</span>
+</div>
+</div>
+<div>
+<span class="text-on-tertiary-container font-label-md text-caption uppercase mb-1 block">GOBERNANZA</span>
+<h4 class="font-headline-sm text-body-lg text-primary mb-1 group-hover:text-secondary transition-colors font-semibold">Hallazgos 2023: Evaluación del Sistema de Justicia Penal</h4>
+<p class="text-outline font-caption">05 Octubre, 2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Micrositios Section -->
+<section class="py-24 px-margin-desktop bg-surface reveal reveal-up">
+<div class="max-w-[1280px] mx-auto">
+<h2 class="font-headline-md text-headline-md text-primary mb-12">Nuestros micrositios de datos</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="rounded-xl overflow-hidden bg-white border border-outline-variant editorial-shadow group hover:border-secondary transition-all cursor-pointer flex flex-col h-full">
+<div class="h-48 overflow-hidden">
+<img alt="DataJusticia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLuhDKVw9BeP6WXkgLVOGMQMti62GC68YydktwGoggXjgahtehvXeuYpKnTUd15xrsbasxab4k7D1DVHjxSAwW5li-Hu4Z5uHbwq_QyAucVTazHF7WMtYlUV_VBaVXM1LAU5wtpzYAk3WmFKrRH2VFuMfhzdJGzdDPP--X0VUqHN03ttE6Tr5yJY40aZn5y321Gq5DmW9q0ZspFakVaX9hokbbPAbgUNTr1pgetkYLL_8y2I_JJY1RfHHoU"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-primary mb-3">DataJusticia</h3>
+<p class="text-on-surface-variant text-caption mb-6 flex-1">Plataforma interactiva para evaluar el desempeño de las fiscalías en México.</p>
+<a class="text-primary font-label-md flex items-center gap-2 group/link" href="#">Explorar datos <span class="material-symbols-outlined group-hover/link:translate-x-2 transition-transform">east</span></a>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden bg-white border border-outline-variant editorial-shadow group hover:border-secondary transition-all cursor-pointer flex flex-col h-full">
+<div class="h-48 overflow-hidden">
+<img alt="Erario al momento" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLtjzUwKqiuSYePu-X-kLk-bs6GoU2PVGmKkSXzUh5biBVNFWf5Oz_QNUhRe-UY_4haXp2pW0mub9gmzgv0fRSPAZ5WejXWvVwEnMR-kRtU1eT34Oh_IeJBZ1W7rZGtMa0Q48eQVpQ5uFbz5VJUovHL_QxFmPrkksCVmCL83brzJrQOLo4TKMupyznRkia9TnC5RVx98T1GED_pFg7r64ReJzztKeifU3KAysuDgzrmU6ayYa5HGgp_ONuU"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-primary mb-3">Erario al momento</h3>
+<p class="text-on-surface-variant text-caption mb-6 flex-1">Sigue en tiempo real cómo y en qué gasta el Gobierno Federal sus recursos.</p>
+<a class="text-primary font-label-md flex items-center gap-2 group/link" href="#">Explorar datos <span class="material-symbols-outlined group-hover/link:translate-x-2 transition-transform">east</span></a>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden bg-white border border-outline-variant editorial-shadow group hover:border-secondary transition-all cursor-pointer flex flex-col h-full">
+<div class="h-48 overflow-hidden">
+<img alt="Red Justicia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLtT_jyFL5ZnIOu2JBUIHvExYEUsEwX0OF-kNSYY1s5QHWRNMLinDbFEHncEcXPeJhyy1vvwyNKfQPtyohbCyIfQj5hubPaZ7Ewfo53E_lL_K928sFPtDFOP54L3txC6kkPVrRQZD7ACmYiA_G0W7qsih_I9Xjnt7hJKFIyFSMUO-SBRupPmtDVLYPSFf-1kClcj_gOEmbS-TEWAAu5rLHUKFwE7bRlnPtl40sk5LWrAfbz_HZAnqo9C8UY"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-primary mb-3">Red Justicia</h3>
+<p class="text-on-surface-variant text-caption mb-6 flex-1">Comunidad de expertos enfocada en mejorar el sistema de justicia penal.</p>
+<a class="text-primary font-label-md flex items-center gap-2 group/link" href="#">Explorar datos <span class="material-symbols-outlined group-hover/link:translate-x-2 transition-transform">east</span></a>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden bg-white border border-outline-variant editorial-shadow group hover:border-secondary transition-all cursor-pointer flex flex-col h-full">
+<div class="h-48 overflow-hidden">
+<img alt="Policía Desprotegida" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLs9iHP6bZjYdZc_NIurR3KTNjzi7BJPx19CLYGQmv1HUOed2nO-rGYDXnj0p8FqrEKa5xopIUq9NxhvovPTLsJpnOaOQEMhU2qF4bns1D98Ol5SWKqbkC2JgsCu_YFMIIFMsu-o8sTmiYXmKIFlgZN2RXQeEiKSetEM4TkE1GAOU6OmE4XH5Inmv4RZjWpsTd1yBl1pjHtfFWeJuD4e5pczvTnP0wnk899U38WATpR14G6rSpaKnzu6pQ"/>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-primary mb-3">Policía Desprotegida</h3>
+<p class="text-on-surface-variant text-caption mb-6 flex-1">Radiografía de las condiciones laborales de las policías en el país.</p>
+<a class="text-primary font-label-md flex items-center gap-2 group/link" href="#">Explorar datos <span class="material-symbols-outlined group-hover/link:translate-x-2 transition-transform">east</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Section -->
+<section class="py-24 px-margin-desktop bg-primary text-white overflow-hidden relative reveal reveal-up">
+<div class="max-w-[1280px] mx-auto relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-4">
+<h2 class="font-display-lg text-4xl mb-6">Visualizador de Indicadores</h2>
+<p class="font-body-lg text-surface-variant mb-10">Selecciona un estado para ver el desempeño en seguridad, justicia y gasto público frente a la media nacional.</p>
+<div class="space-y-4">
+<div class="p-4 bg-white/10 rounded-xl flex justify-between items-center cursor-pointer hover:bg-white/20 transition-colors border border-white/5">
+<span class="font-label-md">Índice de Estado de Derecho</span>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+<div class="p-4 bg-white/10 rounded-xl flex justify-between items-center cursor-pointer hover:bg-white/20 transition-colors border border-white/5">
+<span class="font-label-md">Eficiencia de Fiscalías</span>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8">
+<div class="bg-white/5 rounded-3xl p-8 backdrop-blur-md border border-white/10 shadow-2xl min-h-[500px] flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div class="flex gap-4">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-secondary"></div> <span class="text-xs uppercase tracking-widest">Estado Seleccionado</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-surface-variant"></div> <span class="text-xs uppercase tracking-widest">Nacional</span></div>
+</div>
+<div class="text-3xl font-bold tracking-tighter">MÉXICO</div>
+</div>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Placeholder for Interactive Map -->
+<div class="w-full max-w-lg aspect-[4/3] bg-white/10 rounded-2xl flex items-center justify-center relative group overflow-hidden">
+<img alt="Mapa de México" class="w-full h-full object-contain filter invert opacity-50 group-hover:opacity-100 transition-opacity duration-500 p-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5eWX4ZQOd1qm1XUGFO6T1qkJY-3Wsfie1FvjRIAkLbUoKxX0Gqx_TvoIbtzX_4MU0NhOkX0AmzWEFM3Y7s0-lK5drezTHu4nn5Ps0iYs4YK7XTyXRvZ7sQHCxhn-nWdobDCHR4IGe_GqEe0gUYJo5AO5DGxDfDST8UpsVdYkV04Uk0QQOKH3fK77ZuibouhPMuMwx6VIZ1J5iLPCPRSMpkyv7pT0c-XoKCqcI9V7jyV1PGA74GdzDv4J37f_l0ChMcble5DZCfxo"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-secondary px-4 py-2 rounded-lg font-bold">INTERACTIVO</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-24 px-margin-desktop bg-surface-container-low reveal reveal-up">
+<div class="max-w-[800px] mx-auto text-center">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6 inline-block">mail</span>
+<h2 class="font-display-lg text-4xl text-primary mb-4">Nuestras Ideas</h2>
+<p class="font-body-lg text-on-surface-variant mb-10">Análisis semanal directo a tu bandeja de entrada sobre los temas que definen la agenda pública.</p>
+<form class="flex flex-col md:flex-row gap-6">
+<div class="form-input-container flex-1">
+<input class="w-full px-6 py-4 pt-6 rounded-xl border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-white" id="name" placeholder=" " type="text"/>
+<label class="font-label-md" for="name">Nombre</label>
+</div>
+<div class="form-input-container flex-1">
+<input class="w-full px-6 py-4 pt-6 rounded-xl border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-white" id="email" placeholder=" " type="email"/>
+<label class="font-label-md" for="email">Correo electrónico</label>
+</div>
+<button class="coral-btn px-8 py-4 rounded-xl font-label-md text-label-md shadow-lg">SUSCRIBIRME</button>
+</form>
+<p class="mt-6 text-caption text-outline">Al suscribirte aceptas nuestro aviso de privacidad.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter bg-primary text-on-primary">
+<div class="md:col-span-4">
+<img alt="México Evalúa" class="h-12 w-auto mb-8 filter brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AP1WRLsBZ1P3z6cqV2_nk_2y6XYN6HmRnFhVpUrevNY6cJxw77g1kfUN36Z6L0kB6irEna8_yDhnKK3QLj_hkVFSWEDijxxmn2gTOWLSVOtfHEHeyRvSgYBAzDh2JJyN54P3h7c54aA6OZM1XzXM47qyt8nccZ7Hk74xikKRAsfS2P2r__O8Dd88pafZN82UU8PqYFUEIkDlW_kPy8HZXuBdyd8NsXrertwGLV3Be87fJldbRH3OST3H2l-mg-Q"/>
+<p class="text-on-primary-container text-caption leading-relaxed mb-8 max-w-xs">
+            Centro de pensamiento dedicado al monitoreo y la evaluación de la gestión gubernamental en México. Transformamos datos en evidencia.
+        </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-primary-container hover:text-white transition-colors cursor-pointer">public</span>
+<span class="material-symbols-outlined text-on-primary-container hover:text-white transition-colors cursor-pointer">campaign</span>
+</div>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-md text-on-primary mb-6 uppercase tracking-wider">Institucional</h4>
+<ul class="space-y-4 text-caption text-on-primary-container">
+<li class="hover:text-white transition-all cursor-pointer">Misión</li>
+<li class="hover:text-white transition-all cursor-pointer">Contacto</li>
+<li class="hover:text-white transition-all cursor-pointer">Aviso de Privacidad</li>
+<li class="hover:text-white transition-all cursor-pointer">Transparencia</li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-md text-on-primary mb-6 uppercase tracking-wider">Programas</h4>
+<ul class="space-y-4 text-caption text-on-primary-container">
+<li class="hover:text-white transition-all cursor-pointer">Seguridad</li>
+<li class="hover:text-white transition-all cursor-pointer">Justicia</li>
+<li class="hover:text-white transition-all cursor-pointer">Gasto Público</li>
+<li class="hover:text-white transition-all cursor-pointer">Anticorrupción</li>
+</ul>
+</div>
+<div class="md:col-span-4">
+<h4 class="font-label-md text-on-primary mb-6 uppercase tracking-wider">Impacto Social</h4>
+<p class="text-caption text-on-primary-container mb-6 italic">"Sin datos no hay democracia, sin evaluación no hay futuro."</p>
+<div class="p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+<p class="font-label-md text-on-primary mb-2">Apoya nuestra labor</p>
+<p class="text-caption text-on-primary-container mb-4">Ayúdanos a seguir generando evidencia independiente.</p>
+<button class="w-full coral-btn py-3 rounded-lg text-caption font-bold tracking-widest">DONAR AHORA</button>
+</div>
+</div>
+<div class="md:col-span-12 border-t border-white/10 pt-8 mt-8 text-center text-caption text-on-primary-container">
+        © 2024 México Evalúa. Centro de Análisis de Políticas Públicas A.C.
+    </div>
+</footer>
+<script>
+    // Intersection Observer for Reveal Animations
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Hero Counter Animation
+    function animateValue(obj, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    const counterElement = document.getElementById("counter");
+    if(counterElement) {
+        setTimeout(() => {
+            animateValue(counterElement, 0, 15, 2000);
+        }, 500);
+    }
+
+    // Scroll Navbar Behavior
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 80) {
+            nav.classList.add('nav-scrolled', 'shadow-lg');
+            nav.classList.remove('h-20', 'shadow-sm');
+        } else {
+            nav.classList.add('h-20', 'shadow-sm');
+            nav.classList.remove('nav-scrolled', 'shadow-lg');
+        }
+    });
+
+    // Bars Animation on load
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('bar-1').style.width = '72%';
+            document.getElementById('bar-2').style.width = '45%';
+            document.getElementById('bar-3').style.width = '30%';
+        }, 1200);
+    });
+</script>
+</body></html>
