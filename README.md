@@ -127,7 +127,7 @@ Optimizaciones aplicadas (auditoría con agentes especializados de rendimiento, 
 - **LCP**: el primer slide del hero se renderiza como **HTML estático** + `preload` de su imagen, para que el LCP no dependa de la ejecución de JS.
 - **CLS 0.007**: dimensiones explícitas en imágenes y caja fija de 1em para los íconos (evita el reflujo de la fuente Material Symbols).
 - **Bundle**: `d3` va en un **chunk aparte** que se carga de forma diferida cuando el mapa entra en viewport (bundle crítico 27 KB vs 61 KB).
-- **SEO**: Open Graph + Twitter Card, imagen social 1200×630, **JSON-LD** (Organization + WebSite), canonical, theme-color, `sitemap.xml` y enlaces reales (sin `href="#"`).
+- **Social**: Open Graph + Twitter Card con imagen social 1200×630 (para compartir el link). Al ser un **demo no oficial**, se marca `noindex, nofollow` y `robots.txt` bloquea el rastreo (no se indexa en buscadores); sin analytics ni tracking.
 
 Medidas: HTML semántico, skip-link, foco visible, navegación completa por teclado
 (menú, carrusel, chips, estados del mapa, radios de indicador), contraste AA (paleta

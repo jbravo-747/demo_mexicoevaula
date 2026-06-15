@@ -13,9 +13,8 @@
     <!-- Preload de la imagen LCP del hero (descubrimiento temprano) -->
     <link rel="preload" as="image" href="/img/proy-violencia.webp" fetchpriority="high" />
 
-    <!-- ===== SEO / Social ===== -->
-    <link rel="canonical" href="https://demo-mexicoevaula.vercel.app/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <!-- ===== Social (demo NO oficial: sin indexación) ===== -->
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#0B2A4A" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="México Evalúa" />
@@ -46,39 +45,6 @@
       rel="stylesheet"
     />
 
-    <!-- ===== Datos estructurados (JSON-LD) ===== -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://demo-mexicoevaula.vercel.app/#organization",
-            "name": "México Evalúa",
-            "alternateName": "México Evalúa, Centro de Análisis de Políticas Públicas A.C.",
-            "url": "https://demo-mexicoevaula.vercel.app/",
-            "logo": "https://demo-mexicoevaula.vercel.app/img/logo-mxe.webp",
-            "description": "Centro de pensamiento apartidista dedicado al monitoreo y la evaluación de las políticas públicas en México con base en evidencia.",
-            "email": "info@mexicoevalua.org",
-            "telephone": "+52-55-5985-0252",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Jaime Balmes 11, Los Morales Polanco",
-              "addressLocality": "Ciudad de México",
-              "addressCountry": "MX"
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://demo-mexicoevaula.vercel.app/#website",
-            "url": "https://demo-mexicoevaula.vercel.app/",
-            "name": "México Evalúa",
-            "inLanguage": "es-MX",
-            "publisher": { "@id": "https://demo-mexicoevaula.vercel.app/#organization" }
-          }
-        ]
-      }
-    </script>
   </head>
   <body class="bg-surface text-on-surface">
     <a
