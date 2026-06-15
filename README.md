@@ -151,9 +151,7 @@ vercel --prod   # producción
 Vercel también detecta Vite automáticamente al importar el repo.
 **Build:** `npm run build` · **Output:** `dist`.
 
-> **Tras el primer deploy**, reemplaza el placeholder `https://mexico-evalua-prototipo.vercel.app/`
-> por tu dominio real en: `index.html` (canonical, `og:url`, `og:image`, JSON-LD),
-> `public/sitemap.xml` y `public/robots.txt`. (Búscalo con `grep -rn "mexico-evalua-prototipo.vercel.app"`.)
+**Demo en producción:** https://demo-mexicoevaula.vercel.app/
 
 ---
 
